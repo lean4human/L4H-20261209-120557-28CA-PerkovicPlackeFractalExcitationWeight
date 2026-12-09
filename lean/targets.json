@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120557-28CA-PerkovicPlackeFractalExcitationWeight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every excitation map $H$ and every fractal generator $f$ of $H$, can one choose a witness $(p,e)$ so that the self-similar family $E_r=f^{2^r-1}p$ has exponentially many flipped bits as $r$ grows? The family satisfies $HE_r=f^{2^r}e$ at every level, and the growth claim is $\\log(\\operatorname{wt}(E_r))=\\Theta(r)$ as $r\\to\\infty$.",
+          "title": "Perković–Placke Remark 2.11 on exponential flipped-bit growth in fractal excitations",
+          "value": "The question quantifies the number of bits in a finite excitation. Proposition 2.10 gives the growth of the spatial extent of the violated checks and bounds the excitation energy and the construction barrier."
+        },
+        "zh": {
+          "statement": "对每个激发映射 $H$ 及其任意分形生成元 $f$，能否选取一组见证 $(p,e)$，使自相似激发序列 $E_r=f^{2^r-1}p$ 的翻转位数随 $r$ 指数增长？该序列在每一层满足 $HE_r=f^{2^r}e$。所问的增长性质是当 $r\\to\\infty$ 时，$\\log(\\operatorname{wt}(E_r))=\\Theta(r)$。",
+          "title": "Perković–Placke 注记 2.11（分形激发的翻转位数呈指数增长）",
+          "value": "本题量化有限激发中翻转比特的个数。命题 2.10 给出了被违反校验的空间尺度增长，以及激发能量和构造能垒的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domagoj Perković",
+          "Benedikt Placke"
+        ],
+        "locator": "§2.2, Remark 2.11 (p. 12), immediately after Proposition 2.10, “Numerically, we observe that there always exists a choice of excitation for which the number of flipped bits in Eᵣ grows exponentially with r.”",
+        "path": "README.md",
+        "prior_credit": "Perković and Placke report the flipped-bit growth as a numerical observation in Remark 2.11. Their Proposition 2.10 and Appendix C give the self-similar construction and its syndrome. The TrureTuring proof of the weight growth is cited separately.",
+        "revision": "5c6a9da01485d31afcc2ab3329e52f77c6feba05",
+        "sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d"
+      },
+      "state": "preparing",
+      "target_digest": "f42fea123fd0646e1f92181c37d22a098f8f96b5acec369a0a7ef58fadbc15d8"
+    }
+  }
 }
