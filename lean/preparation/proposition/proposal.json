@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work on the infinite square lattice $\\mathbb Z^2$. Set $R=\\mathbb F_2[x^{\\pm1},y^{\\pm1}]$.",
+      "id": "laurent-ring",
+      "lean_fragment": "abbrev ExcitationLaurentRing := AddMonoidAlgebra (ZMod 2) (ℤ × ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite numbers $q$ of bit types and $m$ of check types, let $H:R^q\\to R^m$ be an $R$-linear excitation map.",
+      "id": "excitation-maps",
+      "lean_fragment": "∀ (q m : ℕ)\n    (H : (Fin q → ExcitationLaurentRing) →ₗ[ExcitationLaurentRing]\n      (Fin m → ExcitationLaurentRing))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fractal generator is a nonzero $f\\in R$ for which there exist $p\\in R^q$ and $e\\in R^m$ with $Hp=fe$ and $e\\notin\\operatorname{im}H$.",
+      "id": "generator-hypothesis",
+      "lean_fragment": "(f : ExcitationLaurentRing),\n    f ≠ 0 →\n    (∃ (p : Fin q → ExcitationLaurentRing) (e : Fin m → ExcitationLaurentRing),\n      H p = f • e ∧ e ∉ Set.range H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every excitation map $H$ and every fractal generator $f$ of $H$, can one choose a witness $(p,e)$ so that the self-similar family $E_r=f^{2^r-1}p$",
+      "id": "constructed-witness",
+      "lean_fragment": "∃ (p : Fin q → ExcitationLaurentRing) (e : Fin m → ExcitationLaurentRing),\n      H p = f • e ∧ e ∉ Set.range H ∧\n      (∀ r : ℕ, H (f ^ (2 ^ r - 1) • p) = f ^ (2 ^ r) • e) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family satisfies $HE_r=f^{2^r}e$ at every level",
+      "id": "syndrome",
+      "lean_fragment": "(∀ r : ℕ, H (f ^ (2 ^ r - 1) • p) = f ^ (2 ^ r) • e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v\\in R^q$, the weight $\\operatorname{wt}(v)$ counts the pairs of a bit type and a lattice site at which the coefficient is nonzero.",
+      "id": "labelled-bit-count",
+      "lean_fragment": "noncomputable def flippedBitCount {q : ℕ} (p : Fin q → ExcitationLaurentRing) : ℕ :=\n  (Finsupp.equivFunOnFinite.symm (fun i => (p i).coeff)).uncurry.support.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has exponentially many flipped bits as $r$ grows? The family satisfies $HE_r=f^{2^r}e$ at every level, and the growth claim is $\\log(\\operatorname{wt}(E_r))=\\Theta(r)$ as $r\\to\\infty$.",
+      "id": "exponential-growth",
+      "lean_fragment": "Asymptotics.IsTheta Filter.atTop\n        (fun r : ℕ => Real.log (flippedBitCount (f ^ (2 ^ r - 1) • p) : ℝ))\n        (fun r : ℕ => (r : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c6a9da01485d31afcc2ab3329e52f77c6feba05",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of one finite witness for every fractal generator, the exact syndrome of its Appendix C construction at all levels, and two-sided exponential growth in the number of labelled flipped bits.",
+      "credit": "Perković and Placke state the growth observation in arXiv:2612.00406v1 and give the family and syndrome identity in Appendix C. TrureTuring supplies the Lean proof of the growth claim.",
+      "motivation": "Remark 2.11 records numerical evidence about the number of flipped bits in the self-similar excitations of Proposition 2.10.",
+      "statement": "For every excitation map $H$ and every fractal generator $f$ of $H$, can one choose a witness $(p,e)$ so that the self-similar family $E_r=f^{2^r-1}p$ has exponentially many flipped bits as $r$ grows? The family satisfies $HE_r=f^{2^r}e$ at every level, and the growth claim is $\\log(\\operatorname{wt}(E_r))=\\Theta(r)$ as $r\\to\\infty$.",
+      "title": "Perković–Placke Remark 2.11 on exponential flipped-bit growth in fractal excitations"
+    },
+    "zh": {
+      "contribution": "目标对每个分形生成元选取一组有限支撑见证，要求附录 C 的构造在每一层满足精确的校验综合恒等式，并要求带标签的翻转位数满足双侧指数增长。",
+      "credit": "Perković 与 Placke 在 arXiv:2612.00406v1 中提出增长观察，并在附录 C 给出构造及校验综合恒等式。TrureTuring 给出了增长结论的 Lean 证明。",
+      "motivation": "注记 2.11 记录了命题 2.10 中自相似激发的翻转位数随层数增长的数值观察。",
+      "statement": "对每个激发映射 $H$ 及其任意分形生成元 $f$，能否选取一组见证 $(p,e)$，使自相似激发序列 $E_r=f^{2^r-1}p$ 的翻转位数随 $r$ 指数增长？该序列在每一层满足 $HE_r=f^{2^r}e$。所问的增长性质是当 $r\\to\\infty$ 时，$\\log(\\operatorname{wt}(E_r))=\\Theta(r)$。",
+      "title": "Perković–Placke 注记 2.11（分形激发的翻转位数呈指数增长）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120557-28CA-PerkovicPlackeFractalExcitationWeight",
+  "review_scope": {
+    "boundary_cases": "At r = 0 the formula yields E₀ = p and H E₀ = f • e. Zero ranks cannot furnish a generator witness. Any unit f makes the obstruction impossible. IsTheta only constrains sufficiently large levels.",
+    "correspondence": {
+      "conclusion": "For each such H and f choose one witness p,e. At every natural r the family Eᵣ = f^(2^r−1)p has syndrome f^(2^r)e, and the real logarithm of its flipped-bit weight lies in Θ(r).",
+      "correspondence": "Definition 2.4 gives the antecedent. Appendix C gives the exact scalar powers and syndrome formula. Using IsTheta of the logarithm atTop specifies the two-sided exponential growth discussed in Remark 2.11.",
+      "definitions": "The two-variable Laurent ring over 𝔽₂ is the finite coefficient ring model on integer exponent pairs. Finite powers distinguish bit and check types. Flipped-bit weight is the number of nonzero labelled coefficients in a spin flip.",
+      "hypotheses": "Take finite ranks q and m and any linear excitation map H over the Laurent ring. Require a nonzero f and a pair p,e with H p = f • e and e outside the range of H.",
+      "reviewer": "site-review-YjNrlxsDdB6BqD6vZ681y1zh4NKJ0NeRmVDzLW2ZTOw",
+      "scope": "The proposition concerns the constructed finite spin flips on the infinite two-dimensional lattice. Proposition 2.10 gives related energy, syndrome-diameter, recursion and barrier conclusions. The growth observation in Remark 2.11 is the claim proved in the TrureTuring formalization.",
+      "source_statement": "Domagoj Perković and Benedikt Placke, arXiv:2612.00406v1 (2026), §2.2, Remark 2.11, p. 12. Section 2.1, p. 7, Definition 2.4, p. 10, and Appendix C, p. 37, fix the domain, witness and family."
+    },
+    "dependencies": "The frozen target imports Mathlib for the Laurent model, finitely supported functions, linear maps, real logarithms and asymptotics. Its proof adapter imports TrureTuring's LogWeight module, which also imports WeightBounds.",
+    "domains": "Natural ranks and levels, finitely supported Laurent coefficients over 𝔽₂ with exponents in ℤ², linear maps of the resulting finite free modules, and real-valued logarithmic asymptotics.",
+    "nonvacuity": "For one bit and one check per site, take H to multiply by f = 1+x and p = e = 1. Evaluation at x=y=1 shows e is outside the range, while the resulting family has 2^r flipped bits.",
+    "preparer": "site-publication-5c6a9da01485d31afcc2ab3329e52f77c6feba05",
+    "reviewer": "site-review-YjNrlxsDdB6BqD6vZ681y1zh4NKJ0NeRmVDzLW2ZTOw",
+    "source_sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d",
+    "target_digest": "f42fea123fd0646e1f92181c37d22a098f8f96b5acec369a0a7ef58fadbc15d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domagoj Perković",
+      "Benedikt Placke"
+    ],
+    "locator": "§2.2, Remark 2.11 (p. 12), immediately after Proposition 2.10, “Numerically, we observe that there always exists a choice of excitation for which the number of flipped bits in Eᵣ grows exponentially with r.”",
+    "path": "README.md",
+    "prior_credit": "Perković and Placke report the flipped-bit growth as a numerical observation in Remark 2.11. Their Proposition 2.10 and Appendix C give the self-similar construction and its syndrome. The TrureTuring proof of the weight growth is cited separately.",
+    "revision": "5c6a9da01485d31afcc2ab3329e52f77c6feba05",
+    "sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d"
+  },
+  "source_digest": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d",
+  "sources": {
+    "README.md": {
+      "sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MonoidAlgebra.Basic\nimport Mathlib.Analysis.Asymptotics.Defs\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.Finsupp.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.LinearAlgebra.Pi\n\n/-- Laurent polynomials in two variables over 𝔽₂, indexed by their integer exponents. -/\nabbrev ExcitationLaurentRing := AddMonoidAlgebra (ZMod 2) (ℤ × ℤ)\n\n/-- Count nonzero coefficients with the bit type and lattice site both retained. -/\nnoncomputable def flippedBitCount {q : ℕ} (p : Fin q → ExcitationLaurentRing) : ℕ :=\n  (Finsupp.equivFunOnFinite.symm (fun i => (p i).coeff)).uncurry.support.card\n\n/-- Perković–Placke, Remark 2.11, for the self-similar family from Appendix C. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q m : ℕ)\n    (H : (Fin q → ExcitationLaurentRing) →ₗ[ExcitationLaurentRing]\n      (Fin m → ExcitationLaurentRing))\n    (f : ExcitationLaurentRing),\n    f ≠ 0 →\n    (∃ (p : Fin q → ExcitationLaurentRing) (e : Fin m → ExcitationLaurentRing),\n      H p = f • e ∧ e ∉ Set.range H) →\n    ∃ (p : Fin q → ExcitationLaurentRing) (e : Fin m → ExcitationLaurentRing),\n      H p = f • e ∧ e ∉ Set.range H ∧\n      (∀ r : ℕ, H (f ^ (2 ^ r - 1) • p) = f ^ (2 ^ r) • e) ∧\n      Asymptotics.IsTheta Filter.atTop\n        (fun r : ℕ => Real.log (flippedBitCount (f ^ (2 ^ r - 1) • p) : ℝ))\n        (fun r : ℕ => (r : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "f42fea123fd0646e1f92181c37d22a098f8f96b5acec369a0a7ef58fadbc15d8"
+  },
+  "target_id": "proposition"
+}

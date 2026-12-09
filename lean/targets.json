@@ -24,6 +24,30 @@
           "value": "本题量化有限激发中翻转比特的个数。命题 2.10 给出了被违反校验的空间尺度增长，以及激发能量和构造能垒的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At r = 0 the formula yields E₀ = p and H E₀ = f • e. Zero ranks cannot furnish a generator witness. Any unit f makes the obstruction impossible. IsTheta only constrains sufficiently large levels.",
+        "correspondence": {
+          "conclusion": "For each such H and f choose one witness p,e. At every natural r the family Eᵣ = f^(2^r−1)p has syndrome f^(2^r)e, and the real logarithm of its flipped-bit weight lies in Θ(r).",
+          "correspondence": "Definition 2.4 gives the antecedent. Appendix C gives the exact scalar powers and syndrome formula. Using IsTheta of the logarithm atTop specifies the two-sided exponential growth discussed in Remark 2.11.",
+          "definitions": "The two-variable Laurent ring over 𝔽₂ is the finite coefficient ring model on integer exponent pairs. Finite powers distinguish bit and check types. Flipped-bit weight is the number of nonzero labelled coefficients in a spin flip.",
+          "hypotheses": "Take finite ranks q and m and any linear excitation map H over the Laurent ring. Require a nonzero f and a pair p,e with H p = f • e and e outside the range of H.",
+          "reviewer": "site-review-YjNrlxsDdB6BqD6vZ681y1zh4NKJ0NeRmVDzLW2ZTOw",
+          "scope": "The proposition concerns the constructed finite spin flips on the infinite two-dimensional lattice. Proposition 2.10 gives related energy, syndrome-diameter, recursion and barrier conclusions. The growth observation in Remark 2.11 is the claim proved in the TrureTuring formalization.",
+          "source_statement": "Domagoj Perković and Benedikt Placke, arXiv:2612.00406v1 (2026), §2.2, Remark 2.11, p. 12. Section 2.1, p. 7, Definition 2.4, p. 10, and Appendix C, p. 37, fix the domain, witness and family."
+        },
+        "dependencies": "The frozen target imports Mathlib for the Laurent model, finitely supported functions, linear maps, real logarithms and asymptotics. Its proof adapter imports TrureTuring's LogWeight module, which also imports WeightBounds.",
+        "domains": "Natural ranks and levels, finitely supported Laurent coefficients over 𝔽₂ with exponents in ℤ², linear maps of the resulting finite free modules, and real-valued logarithmic asymptotics.",
+        "evidence": {
+          "audit_sha256": "e9b48191bcd22371d8be1fe47fdd3dd526263587c754194c6b432f1033a648f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85f90cb5f682dd8fdd4fa1ca3a86bb8bad83cc813a6c9e958d59fc32e531b4f1"
+        },
+        "nonvacuity": "For one bit and one check per site, take H to multiply by f = 1+x and p = e = 1. Evaluation at x=y=1 shows e is outside the range, while the resulting family has 2^r flipped bits.",
+        "preparer": "site-publication-5c6a9da01485d31afcc2ab3329e52f77c6feba05",
+        "reviewer": "site-review-YjNrlxsDdB6BqD6vZ681y1zh4NKJ0NeRmVDzLW2ZTOw",
+        "source_sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d",
+        "target_digest": "f42fea123fd0646e1f92181c37d22a098f8f96b5acec369a0a7ef58fadbc15d8"
+      },
       "source": {
         "authors": [
           "Domagoj Perković",
@@ -35,7 +59,7 @@
         "revision": "5c6a9da01485d31afcc2ab3329e52f77c6feba05",
         "sha256": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f42fea123fd0646e1f92181c37d22a098f8f96b5acec369a0a7ef58fadbc15d8"
     }
   }
