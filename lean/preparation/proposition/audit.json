@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative exponents encode inverse translations and the zero exponent pair represents the constant monomial.",
+      "clause": "laurent-ring",
+      "conclusion": "The algebra in the target is the Laurent polynomial ring used for spin flips and excitation patterns in the infinite system.",
+      "definitions": "An exponent pair in ℤ × ℤ represents a lattice site, and multiplication of monomials adds their exponent pairs. ZMod 2 supplies the two coefficients.",
+      "dependencies": "The ring abbreviation uses Mathlib's additive monoid algebra and modular arithmetic definitions.",
+      "hypotheses": "The source removes the periodic relations and allows inverse translations in both coordinate directions, as the integer exponents do here.",
+      "nonvacuity": "The constant monomial with coefficient 1 and the coordinate translation monomials all belong to this ring.",
+      "quantifiers": "The ring is fixed before the quantification over finite ranks, linear maps and generators.",
+      "scope_and_credit": "Section 2.1, p. 7, specifies the infinite-system ring used in the authors' Definition 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m is zero the zero syndrome is in the range. When q is zero, Hp = fe with f nonzero forces e = 0 over the Laurent domain. The generator premise is impossible at either rank.",
+      "clause": "excitation-maps",
+      "conclusion": "The domain and codomain encode the finite spin flips and finite violated-check patterns of the infinite-lattice model.",
+      "definitions": "Fin q indexes spin types and Fin m indexes constraint types. Each component has finite lattice support because it is a Laurent polynomial.",
+      "dependencies": "Finite function modules and their linear maps use Mathlib Pi instances. Each column is determined by the image of a single bit at the origin.",
+      "hypotheses": "R-linearity gives translation invariance. With finitely many matrix entries of finite support, each output check has finite range.",
+      "nonvacuity": "At ranks q = m = 1, multiplication by 1+x is an admissible excitation map with a fractal generator and a finite witness.",
+      "quantifiers": "Both ranks and every R-linear map between the resulting finite powers are universally quantified before a generator is chosen.",
+      "scope_and_credit": "Section 2.1, pp. 7–9, and Definition 2.4, p. 10, give the dimensions, coefficient ring and interpretation of H.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the range and f = 0 is expressly excluded. Any unit f would put e in the range by applying its inverse to p.",
+      "clause": "generator-hypothesis",
+      "conclusion": "The existential premise is equivalent to a nonzero element of the cokernel annihilated by f, together with f nonzero.",
+      "definitions": "The scalar action is componentwise Laurent multiplication. Set.range H consists exactly of the finite excitation patterns of the form H applied to a finite spin flip.",
+      "dependencies": "Mathlib linear maps provide the scalar action and range predicate used directly by the target.",
+      "hypotheses": "The hypotheses require f nonzero and an obstruction e outside the range whose f-multiple has preimage p.",
+      "nonvacuity": "Take H to be multiplication by f = 1+x with p = e = 1. Evaluating at x = y = 1 makes every image zero and sends e to 1.",
+      "quantifiers": "For each H and each f, the premise asks for some p and e. The conclusion can choose a witness after H and f are fixed.",
+      "scope_and_credit": "Perković and Placke give the witness definition in §2.2, p. 10, following Haah. Remark 2.5 explains the unit obstruction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level r = 0 the exponent is zero, so the initial configuration is p. For all natural r, 2^r is positive and natural subtraction gives the stated exponent.",
+      "clause": "constructed-witness",
+      "conclusion": "The construction gives a single self-similar family. Its recursion multiplies by f^(2^r), a fixed number of translated copies summed over the support of f.",
+      "definitions": "The Appendix C configuration at level r is the scalar multiple of p by f to the natural exponent 2^r−1.",
+      "dependencies": "Natural powers and the Pi scalar action express the construction. The recursion follows from exponent addition and the characteristic-two power rule.",
+      "hypotheses": "The chosen pair must satisfy the generator witness equation and the requirement that e lie outside the range of H.",
+      "nonvacuity": "The initial generator premise already supplies a witness. In the multiplier example H = 1+x, this construction starts at the single flipped bit p = 1.",
+      "quantifiers": "One pair p,e is chosen per H and f, before r is quantified. The same pair appears in the witness conditions, the syndrome and the growth comparison.",
+      "scope_and_credit": "Appendix C, p. 37, defines the family for a witness. Remark 2.11, p. 12, asks for a choice with growth through its numerical observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r = 0 the equality reduces to H p = f • e. At small positive levels it remains true when translated pieces overlap and cancel.",
+      "clause": "syndrome",
+      "conclusion": "Multiplying the two powers gives the exact equality of the labelled syndrome vectors at every level.",
+      "definitions": "The left side applies H to the constructed spin flip. The right side multiplies the base pattern e by f^(2^r) in the check module.",
+      "dependencies": "The equality uses Mathlib linearity, associativity of the scalar action and the identity (2^r−1)+1 = 2^r.",
+      "hypotheses": "R-linearity takes the scalar outside H and the witness equation replaces H p by f times e.",
+      "nonvacuity": "The example H = 1+x with p = e = 1 has syndrome 1+x^(2^r) at each level.",
+      "quantifiers": "The syndrome equality holds for every natural level for the same H, f and chosen pair p,e.",
+      "scope_and_credit": "Perković and Placke derive this identity at the start of the Appendix C proof of Proposition 2.10, p. 37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty configuration has weight zero. In a sum of configurations, flips that cancel modulo 2 are absent from the resulting support.",
+      "clause": "labelled-bit-count",
+      "conclusion": "The count gives the number of flipped bits, with bits of differing types counted separately even when their sites coincide.",
+      "definitions": "The uncurried coefficient function has index type Fin q × (ℤ × ℤ). The cardinality of its support counts all pairs with nonzero coefficient.",
+      "dependencies": "Mathlib Finsupp uncurrying implements the same coefficient map as the toFun field of the upstream labelled equivalence.",
+      "hypotheses": "Every component is finitely supported and Fin q is finite, so the uncurried coefficient array has finite support.",
+      "nonvacuity": "A coefficient 1 at one labelled position gives weight one. Two distinct bit labels at that position can give weight two.",
+      "quantifiers": "The definition applies to every finite configuration at each rank q, including every member of the constructed family.",
+      "scope_and_credit": "Section 2.1, p. 7, defines the finite spin-flip encoding. Remark 2.11, p. 12, concerns the count on the spin flips Eᵣ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The asymptotic lower bound forces the weight above one eventually. The target allows finite initial levels, including r = 0.",
+      "clause": "exponential-growth",
+      "conclusion": "The target asserts both eventual asymptotic directions and positively formalizes the authors' existential observation.",
+      "definitions": "For nonnegative integer weights, this comparison is equivalent to positive lower and upper linear bounds on the logarithm for sufficiently large r, hence two exponential bounds.",
+      "dependencies": "The target uses Mathlib IsTheta atTop and Real.log. The TrureTuring proof obtains an eventual lower bound 2^r/(4a) and an upper bound wt(p)t^r with t = |supp f| ≥ 2.",
+      "hypotheses": "The conclusion uses the constructed family from an admissible finite witness in characteristic two, with the same obstruction as in Definition 2.4.",
+      "nonvacuity": "For H = 1+x and p = e = 1, Eᵣ = ∑_{j=0}^{2^r−1}x^j, so the count is 2^r and the logarithm is exactly r log 2.",
+      "quantifiers": "The pair p,e stays fixed throughout the limit along natural r. The comparison constants may depend on H, f and the witness.",
+      "scope_and_credit": "Remark 2.11, p. 12, is Perković and Placke's numerical observation. TrureTuring proves growth for every admissible witness in log_weight_isTheta_of_witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85f90cb5f682dd8fdd4fa1ca3a86bb8bad83cc813a6c9e958d59fc32e531b4f1",
+  "repository": "lean4human/L4H-20261209-120557-28CA-PerkovicPlackeFractalExcitationWeight",
+  "reviewer_operation": "site-review-YjNrlxsDdB6BqD6vZ681y1zh4NKJ0NeRmVDzLW2ZTOw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors formulate their numerical observation immediately after Proposition 2.10 in §2.2, p. 12. The antecedent is Definition 2.4, p. 10, interpreted over the infinite-lattice finite-support modules introduced in §2.1, p. 7. Appendix C, p. 37, identifies Eᵣ from a fixed witness and computes its syndrome for every r ≥ 0. The frozen README and Lean target encode the same positive existential statement for each H and f, with labelled spin-flip weight and two-sided exponential bounds expressed through the logarithm. The energy, spatial extent and energy-barrier statements of Proposition 2.10 and the separate research questions in §5 have their own assertions.",
+  "source_digest": "672e6965aa3d05e485e379af384356ee2a045625590120ba9d4d423ee39e2b0d",
+  "target_id": "proposition"
+}
